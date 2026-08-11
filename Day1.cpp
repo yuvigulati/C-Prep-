@@ -45,30 +45,43 @@
 #include <iostream>
 #include <string>
 using namespace std;
-class BankAccount {
+// class BankAccount {
 
+//     private:
+//         string owner;
+//         double balance;
+
+//     public:
+//         BankAccount(string account_owner, double starting_balance) {
+//             owner = account_owner;
+//             balance =starting_balance;
+//         }
+
+
+//     void deposit(double amount){
+//         balance += amount;
+//     }
+//     void withdraw(double amount){
+//         balance -= amount;
+//     }
+//     void print_balance() const {
+//         cout << "Account owner: " << owner << endl;
+//         cout << "Current balance: $" << balance << endl;}
+
+//     void transfer (BankAccount &owner, double amount) {
+//         owner.balance -= amount;
+//     }
+// };
+
+class Trade {
     private:
-        string owner;
-        double balance;
+        string symbol;
+        int quantity;
+        double price;
 
-    public:
-        BankAccount(string account_owner, double starting_balance) {
-            owner = account_owner;
-            balance =starting_balance;
-        }
+    public: 
+        Trade(string trade_symbol, int trade_quantity, double trade_price) 
+        : symbol(trade_symbol), quantity(trade_quantity), price(trade_price) {}
 
-
-    void deposit(double amount){
-        balance += amount;
-    }
-    void withdraw(double amount){
-        balance -= amount;
-    }
-    void print_balance() const {
-        cout << "Account owner: " << owner << endl;
-        cout << "Current balance: $" << balance << endl;}
-
-    void transfer (BankAccount &owner, double amount) {
-        owner.balance -= amount;
-    }
-};
+        
+}
