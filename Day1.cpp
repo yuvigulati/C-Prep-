@@ -83,5 +83,40 @@ class Trade {
         Trade(string trade_symbol, int trade_quantity, double trade_price) 
         : symbol(trade_symbol), quantity(trade_quantity), price(trade_price) {}
 
-        
-}
+        double notional() const {
+            return quantity * price;
+        }
+
+};
+
+
+class Matrix {
+    private:
+        int rows;
+        int cols;
+        vector <double> data;
+
+    public:
+        Matrix(int matrix_rows, int matrix_cols, double matrix_data) :
+        rows(matrix_rows), cols(matrix_cols), data(matrix_rows * matrix_cols, 0.0) {}
+
+        int row_count() const {
+            return rows;
+        }
+        int col_count() const {
+            return cols;
+        }
+        double& at(int row, int col) {
+            return data[row * cols + col];
+        } 
+        const double& at(int row, int col) const {
+            return data[row * cols + col];
+        }
+        void print() const {
+            for (int i = 0; i < rows; ++i) {
+                for (int j = 0; j < cols; ++j) {
+                    cout << at(i, j) << " ";
+                }
+            }            
+        }
+    };
